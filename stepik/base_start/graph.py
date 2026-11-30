@@ -2,18 +2,38 @@
 # VAS
 
 class Graph:
-    LIMIT_Y = [0, 10]
+
+    def __init__(self,data, is_show=True):
+        self.data = data[:]
+        self.is_show=is_show
 
     def set_data(self, data):
         self.data=data
 
-    def draw(self):
-        result = f""
-        for i in self.data:
-            if i <= Graph.LIMIT_Y[1] and i >= Graph.LIMIT_Y[0]:
-                result+=f"{i} "
-        print(result)
+    def show_table(self):
+        if self.is_show == True:
+            print(*self.data)
+        else:
+            print("Отображение данных закрыто")
 
-graph_1 = Graph()
-graph_1.set_data([10, -5, 100, 20, 0, 80, 45, 2, 5, 7])
-graph_1.draw()
+    def show_graph(self):
+        if self.is_show == True:
+            print(f"Графическое отображение данных:",*self.data)
+        else:
+            print("Отображение данных закрыто")
+
+    def show_bar(self):
+        if self.is_show == True:
+            print(f"Столбчатая диаграмма:",*self.data)
+        else:
+            print("Отображение данных закрыто")
+
+    def set_show(self, fl_show=bool):
+        self.is_show=fl_show
+
+
+data_graph = list(map(int, input().split()))
+gr=Graph(data_graph)
+gr.show_bar()
+gr.set_show(False)
+gr.show_table()
