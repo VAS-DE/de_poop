@@ -4,17 +4,19 @@
 
 class Factory():
 
+    @classmethod
     def build_sequence(self):
         self.fac_lst=[]
         return self.fac_lst
-    
-    def build_number(self, string=str):
-        return float(string)
 
+    @classmethod
+    def build_number(self, string=str):
+        return int(string)
 
 
 class Loader:
-    def parse_format(self, string, factory):
+    @staticmethod
+    def parse_format(string, factory):
         seq = factory.build_sequence()
         for sub in string.split(","):
             item = factory.build_number(sub)
@@ -22,7 +24,11 @@ class Loader:
 
         return seq
 
+
 ld = Loader()
-res = ld.parse_format("4, 5, -6.5", Factory())
+# эти строчки не менять!
+res = Loader.parse_format("1, 2, 3, -5, 10", Factory)
+
+
 
 
